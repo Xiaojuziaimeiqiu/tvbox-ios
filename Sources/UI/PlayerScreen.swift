@@ -24,7 +24,7 @@ final class PlayerHolder: ObservableObject {
     private func addObservers() {
         removeObservers()
         timeObserver = player.addPeriodicTimeObserver(
-            forInterval: CMTime(seconds: 5, timescale: 1),
+            forInterval: CMTime(seconds: 5, preferredTimescale: 1),
             queue: .main
         ) { [weak self] time in
             self?.currentTime = time.seconds

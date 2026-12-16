@@ -221,7 +221,7 @@ struct DetailView: View {
     private func episodeGrid(_ lines: [PlayLine]) -> some View {
         let line = lines[min(lineIndex, lines.count - 1)]
         return VStack(alignment: .leading, spacing: 10) {
-            LazyVGrid(columns: episodeColumns, spacing: 8, alignment: .leading) {
+            LazyVGrid(columns: episodeColumns, alignment: .leading, spacing: 8) {
                 ForEach(Array(line.episodes.enumerated()), id: \.offset) { index, episode in
                     Button {
                         play(episode, index: index)

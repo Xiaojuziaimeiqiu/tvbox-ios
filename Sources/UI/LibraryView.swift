@@ -66,7 +66,7 @@ struct LibraryView: View {
             StatusView(text: "在详情页点右上角的心形收藏")
         } else {
             ScrollView {
-                LazyVGrid(columns: columns, spacing: 18, alignment: .leading) {
+                LazyVGrid(columns: columns, alignment: .leading, spacing: 18) {
                     ForEach(store.favorites) { item in
                         PosterCard(item: item, width: 118) { onOpen(item) }
                     }

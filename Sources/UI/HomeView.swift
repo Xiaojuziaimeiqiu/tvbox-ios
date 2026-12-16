@@ -83,7 +83,7 @@ struct HomeView: View {
             StatusView(text: "这个分类下暂时没有内容")
         } else {
             ScrollView {
-                LazyVGrid(columns: columns, spacing: 18, alignment: .leading) {
+                LazyVGrid(columns: columns, alignment: .leading, spacing: 18) {
                     ForEach(items) { item in
                         PosterCard(item: item, width: 118) { onOpen(item) }
                     }

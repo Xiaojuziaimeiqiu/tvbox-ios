@@ -105,7 +105,7 @@ struct SearchView: View {
                         }
                         .padding(.horizontal, 20)
 
-                        LazyVGrid(columns: columns, spacing: 18, alignment: .leading) {
+                        LazyVGrid(columns: columns, alignment: .leading, spacing: 18) {
                             ForEach(group.items) { item in
                                 PosterCard(item: item, width: 118) { onOpen(item) }
                             }

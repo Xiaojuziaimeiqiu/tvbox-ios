@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 /// 一个接口（配置源）
 struct Source: Codable, Identifiable, Hashable {

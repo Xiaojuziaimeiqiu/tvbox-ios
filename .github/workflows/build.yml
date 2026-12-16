@@ -1,0 +1,29 @@
+name: Build IPA
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild -project TVBox.xcodeproj -scheme TVBox -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" ONLY_ACTIVE_ARCH=NO ARCHS=arm64 build
+      - name: Package IPA
+        run: |
+          APP="build/Build/Products/Release-iphoneos/TVBox.app"
+          mkdir -p out/Payload && cp -R "$APP" out/Payload/
+          codesign --force --sign - --timestamp=none out/Payload/TVBox.app
+          cd out && zip -qry ../TVBox-adhoc.ipa Payload
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: TVBox-ipa
+          path: TVBox-adhoc.ipa
